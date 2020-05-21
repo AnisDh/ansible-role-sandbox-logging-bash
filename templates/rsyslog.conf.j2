@@ -1,0 +1,191 @@
+#  /etc/rsyslog.conf	Configuration file for rsyslog.
+#
+#			For more information see
+#			/usr/share/doc/rsyslog-doc/html/rsyslog_conf.html
+
+
+#################
+#### MODULES ####
+#################
+
+module(load="imuxsock") # provides support for local system logging
+module(load="imklog")   # provides kernel logging support
+module(load="omrelp")
+###########################
+#### GLOBAL DIRECTIVES ####
+###########################
+
+#
+# Use traditional timestamp format.
+# To enable high precision timestamps, comment out the following line.
+#
+$ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat
+
+#
+# Set the default permissions for all log files.
+#
+$FileOwner {{ syslog_usr }}
+$FileGroup {{ syslog_grp }}
+$FileCreateMode 0640
+$DirCreateMode 0755
+$Umask 0022
+{% if priv_drop_to_syslog %}
+$PrivDropToUser {{ syslog_usr }}
+$PrivDropToGroup {{ syslog_usr }}
+{% endif %}
+
+#
+# Where to place spool and state files
+#
+$WorkDirectory /var/spool/rsyslog
+
+#
+# Include all config files in /etc/rsyslog.d/
+#
+$IncludeConfig /etc/rsyslog.d/*.conf
+
+
+###############
+#### RULES ####
+###############
+
+#
+# First some standard log files.  Log by facility.
+#
+auth,authpriv.*			/var/log/auth.log
+*.*;auth,authpriv.none		-/var/log/syslog
+daemon.*			-/var/log/daemon.log
+kern.*				-/var/log/kern.log
+lpr.*				-/var/log/lpr.log
+mail.*				-/var/log/mail.log
+user.*				-/var/log/user.log
+
+#
+# Logging for the mail system.  Split it up so that
+# it is easy to write scripts to parse these files.
+#
+mail.info			-/var/log/mail.info
+mail.warn			-/var/log/mail.warn
+mail.err			/var/log/mail.err
+
+#
+# Some "catch-all" log files.
+#
+*.=debug;\
+	auth,authpriv.none;\
+	news.none;mail.none	-/var/log/debug
+*.=info;*.=notice;*.=warn;\
+	auth,authpriv.none;\
+	cron,daemon.none;\
+	mail,news.none		-/var/log/messages
+
+#
+# Emergencies are sent to everybody logged in.
+#
+*.emerg				:omusrmsg:*
+
+
+
+
+template(name="csirt-mu-bash" type="list"){
+        constant(name="jsonstart" value="{")
+        constant(value="\"training_name\":\"{{training_name}}\"")
+        constant(value=", ")
+        constant(value="\"cmd_type\":\"bash-command\"")
+        constant(value=", ")
+        constant(name="manip" value="\"man_ip\":\"{{ hostvars['man'].man_ip_address}}\"")
+        constant(value=", ")
+        constant(name="pool-id" value="\"pool_id\":1") #add  kypo...pool_id
+        constant(value=", ")
+        constant(name="sandboxid" value="\"sandbox_id\":1")  #To be replaced with kypo_global_sandbox_allocation>
+        constant(value=", ")
+        constant(value="\"timestamp_ms\":")
+        property(name="timegenerated" outname="timestamp_ms" dateFormat="unixtimestamp")
+        constant(value=", ")
+        property(name="timereported" dateFormat="rfc3339" outname="timestamp_str" format="jsonf")
+        constant(value=", ")
+        property(name="hostname" format="jsonf")
+        constant(value=", ")
+        constant(value="\"cmd\":")
+        constant(value="\"")
+        property(name="msg" position.from="2")
+        constant(value="\"")
+        constant(value=", ")
+        constant(value="\"fromhost_ip\":")
+        constant(name="fromhost-ip"  value="\"{{ ansible_all_ipv4_addresses}}\"")
+        constant(value=", ")
+        property(name="programname" format="jsonf")
+        constant(name="jsonend" value="}")
+}
+
+template(name="csirt-mu-msf" type="list"){
+        constant(name="jsonstart" value="{")
+        constant(value="\"training_name\":\"{{training_name}}\"")
+        constant(value=", ")
+        constant(value="\"cmd_type\":\"msf-command\"")
+        constant(value=", ")
+        constant(name="manip" value="\"man_ip\":\"{{ hostvars['man'].man_ip_address}}\"")
+        constant(value=", ")
+        constant(name="pool-id" value="\"pool_id\":1") #add  kypo...pool_id
+        constant(value=", ")
+        constant(name="sandboxid" value="\"sandbox_id\":1")  #To be replaced with kypo_global_sandbox_allocation>
+        constant(value=", ")
+        constant(value="\"timestamp_ms\":")
+        property(name="timegenerated" outname="timestamp_ms" dateFormat="unixtimestamp")
+        constant(value=", ")
+        property(name="timereported" dateFormat="rfc3339" outname="timestamp_str" format="jsonf")
+        constant(value=", ")
+        property(name="hostname" format="jsonf")
+        constant(value=", ")
+        constant(value="\"cmd\":")
+        constant(value="\"")
+        property(name="msg")
+        constant(value="\"")
+        constant(value=", ")
+        constant(value="\"fromhost_ip\":")
+        constant(name="fromhost-ip"  value="\"{{ ansible_all_ipv4_addresses}}\"")
+        constant(value=", ")
+        property(name="programname" format="jsonf")
+        constant(name="jsonend" value="}")
+}
+
+
+
+if $programname == "command" then { action(
+        type="omfile"
+        file="/var/log/useraction.jsonl"
+        template="csirt-mu-bash")
+       
+
+action(type="omrelp" 
+target="{{ hostvars['man'].man_ip_address}}" 
+port="514"
+template="csirt-mu-bash"
+queue.type="LinkedList" 
+queue.size="200" #does not support small numbers, more info in documentation
+queue.filename="useraction_queue" 
+queue.maxdiskspace="10m"
+queue.saveonshutdown="on"
+action.resumeInterval="10"
+action.resumeRetryCount="-1")
+
+}
+
+if $programname == "msf4-history" then { action(
+        type="omfile"
+        file="/var/log/useraction.jsonl"
+        template="csirt-mu-msf")
+      
+action(type="omrelp"
+target="{{ hostvars['man'].man_ip_address}}" 
+port="514" 
+template="csirt-mu-msf" 
+queue.type="LinkedList" 
+queue.size="200" #does not support small numbers, more info in documentation
+queue.filename="useraction_queue" 
+queue.maxdiskspace="10m"
+queue.saveonshutdown="on"
+action.resumeInterval="10"
+action.resumeRetryCount="-1")
+
+}

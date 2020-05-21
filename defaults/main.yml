@@ -1,0 +1,4 @@
+---
+required_vars:
+  - priv_drop_to_syslog
+  

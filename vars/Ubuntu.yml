@@ -1,0 +1,5 @@
+---
+syslog_usr: ubuntu  
+syslog_grp: ubuntu
+priv_drop: ubuntu
+command_logging_file: /etc/profile.d/log_commands.sh

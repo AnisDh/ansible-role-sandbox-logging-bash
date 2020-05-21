@@ -1,0 +1,8 @@
+---
+audit_packages:
+  - auditd
+  
+audit_service: auditd
+syslog_usr: debian
+syslog_grp: debian
+command_logging_file: /etc/profile.d/log_commands.sh

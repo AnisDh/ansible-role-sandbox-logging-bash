@@ -1,0 +1,12 @@
+module(load="imfile")
+
+{% for home in (getent_passwd.values() | sum(start=[]))[4::6] | list | unique %}
+input(type="imfile"
+      File="{{ home }}/.msf4/history"
+      Tag="msf4-history"
+      Facility="local1"
+      Severity="info"
+      PersistStateInterval="1"
+      addMetadata="on"
+)
+{% endfor %}

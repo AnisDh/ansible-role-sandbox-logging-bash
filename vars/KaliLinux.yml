@@ -1,0 +1,9 @@
+---
+audit_packages:
+  - auditd
+  
+audit_service: auditd
+syslog_usr: root
+syslog_grp: root
+priv_drop: root
+command_logging_file: /etc/profile.d/log_commands.sh

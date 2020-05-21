@@ -1,0 +1,7 @@
+---
+audit_packages:
+  - audit
+  
+audit_service: auditd
+
+command_logging_file: /etc/profile.d/log_commands.sh
