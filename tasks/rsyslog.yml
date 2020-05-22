@@ -16,7 +16,7 @@
 - name: "command-monitoring-client.conf"
   template:
     src: command-monitoring-client.conf.j2
-    dest: /etc/rsyslog.d.command-monitoring.conf
+    dest: /etc/rsyslog.d/command-monitoring-client.conf
   become: yes
 
 - name: "rsyslog.d/msf.conf"
