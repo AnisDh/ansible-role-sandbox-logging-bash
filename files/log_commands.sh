@@ -26,8 +26,8 @@ log-command() {
 	fi
 }
 
-#trap log-command DEBUG
-#PROMPT_COMMAND=log-command
 
+#Executes on every command, before the command itself gets executed. Because of that, it logs commands like msf-console correctly, unlike PROMPT_COMMAND.
+# Is only called once, which doesnt log commands like exit multiple times like trap DEBUG does.
 PS0='$(log-command)'
 
