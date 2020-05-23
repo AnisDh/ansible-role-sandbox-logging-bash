@@ -1,6 +1,6 @@
 galaxy_info:
   author: Adam Skrasek
-  description: Logs local commands and sends them to MAN (command-monitoring-collector)
+  description: Logs local commands and sends them to MAN (command-monitoring-collector). Uses reworked version of Bash User Monitoring.
   company: CSIRT-MU
 
   # If the issue tracker for your role is not on github, uncomment the
