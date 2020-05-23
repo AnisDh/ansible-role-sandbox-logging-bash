@@ -85,7 +85,7 @@ if $programname == "command" then { action(
         file="/var/log/commands.jsonl"
         template="csirt-mu-bash")
        
-#The actual for
+#Forwarding to central server
 action(type="omrelp" 
 target="{{ hostvars['man'].man_ip_address}}" #enters MAN IP address, which was added to facts because of a play in playbook
 port="514"
