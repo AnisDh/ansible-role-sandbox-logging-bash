@@ -23,9 +23,9 @@ template(name="csirt-mu-bash" type="list"){
         constant(value=", ")
         constant(name="manip" value="\"man_ip\":\"{{ hostvars['man'].man_ip_address}}\"")
         constant(value=", ")
-        constant(name="pool-id" value="\"pool_id\":1") #add  kypo...pool_id
+        constant(name="pool-id" value="\"pool_id\":\"{{kypo_global_openstack_stack_id}}\"")
         constant(value=", ")
-        constant(name="sandboxid" value="\"sandbox_id\":1")  #To be replaced with kypo_global_sandbox_allocation in new version of KYPO
+        constant(name="sandboxid" value="\"sandbox_id\":\"{{kypo_global_sandbox_allocation_unit_id}}\"")
         constant(value=", ")
         constant(value="\"timestamp_ms\":")
         property(name="timegenerated" outname="timestamp_ms" dateFormat="unixtimestamp") #Time, when the command was entered in unix timestamp format (epoch time)
@@ -55,9 +55,9 @@ template(name="csirt-mu-msf" type="list"){
         constant(value=", ")
         constant(name="manip" value="\"man_ip\":\"{{ hostvars['man'].man_ip_address}}\"")
         constant(value=", ")
-        constant(name="pool-id" value="\"pool_id\":1") #add  kypo...pool_id
+        constant(name="pool-id" value="\"pool_id\":\"{{kypo_global_openstack_stack_id}}\"")
         constant(value=", ")
-        constant(name="sandboxid" value="\"sandbox_id\":1")  #To be replaced with kypo_global_sandbox_allocation in new version of KYPO
+        constant(name="sandboxid" value="\"sandbox_id\":\"{{kypo_global_sandbox_allocation_unit_id}}\"")
         constant(value=", ")
         constant(value="\"timestamp_ms\":")
         property(name="timegenerated" outname="timestamp_ms" dateFormat="unixtimestamp") #Time, when the command was entered in unix timestamp format (epoch time)

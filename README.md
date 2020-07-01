@@ -13,9 +13,11 @@ Role Variables
 --------------
 
 * `training_name` Name of the training definition used for sorting logs on the central server. Can contain only alphanumerical characters.
+* `kypo_global_sandbox_allocation_unit_id` Sandbox ID dynamically generated in KYPO.
+* `kypo_global_openstack_stack_id` Sandbox pool ID dynamically generated in KYPO.
 * `priv_drop_to_syslog` boolean what user to drop syslog to (default keeps root)
-* `syslog_usr` owner of the syslog file
-* `syslog_grp` owner group of the syslog file
+* `syslog_usr` Owner of the syslog file.
+* `syslog_grp` Owner group of the syslog file.
 
 Example Playbook
 ----------------
