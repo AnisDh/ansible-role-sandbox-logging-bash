@@ -1,9 +1,4 @@
 ---
-audit_packages:
-  - auditd
-  
-audit_service: auditd
-syslog_usr: root
-syslog_grp: root
-interface_name: eth1
-command_logging_file: /etc/profile.d/log_commands.sh
+clc_syslog_usr: root
+clc_syslog_grp: root
+clc_interface_name: eth1
