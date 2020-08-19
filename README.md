@@ -1,7 +1,7 @@
 Command monitoring client
 =========
 
-This role provides local terminal and Metasploit command logging.  It also forwards the logs to MAN using Reliable Event Logging Protocol (RELP). See the command-monitoring-collector role for more information.
+This role provides local terminal and Metasploit command logging.  It also forwards the logs to MAN using TCP. See the command-monitoring-collector role for more information.
 
 Requirements
 ------------
@@ -9,27 +9,33 @@ Requirements
 * Bash
 * Metasploit
 
-Role Variables
+Role parameters
 --------------
 
-* `training_name` Name of the training definition used for sorting logs on the central server. Can contain only alphanumerical characters.
-* `kypo_global_sandbox_allocation_unit_id` Sandbox ID dynamically generated in KYPO.
-* `kypo_global_openstack_stack_id` Sandbox pool ID dynamically generated in KYPO.
-* `priv_drop_to_syslog` boolean what user to drop syslog to (default keeps root)
-* `syslog_usr` Owner of the syslog file.
-* `syslog_grp` Owner group of the syslog file.
+* `clc_sandbox_name` Name of the training used for sorting logs on the central server. Can contain only alphanumerical characters.
+* `clc_priv_drop_to_syslog` boolean what user to drop syslog to (default keeps root)
+* `clc_man_ip` IP address of MAN
+* `clc_pool_id` Sandbox pool ID dynamically generated in KYPO.
+* `clc_sandbox_id` Sandbox ID dynamically generated in KYPO.
+ 
 
 Example Playbook
 ----------------
+```
+- hosts:
+      - routers
+      - hosts
+  become: true
+  roles:
+    - role: kypo-console-logging-client
+      clc_sandbox_name: "{{ kypo_global_sandbox_name }}" # Change this to the name of your training. Can contain only alphanumerical characters.
+      clc_priv_drop_to_syslog: true
+      clc_man_ip: "{{ hostvars['man'].man_ip_address}}"
+      clc_pool_id: "{{ kypo_global_pool_id }}"
+      clc_sandbox_id: "{{kypo_global_sandbox_allocation_unit_id}}"
 
+```
 
-    - hosts: attacker, client, server # List of devices to gather input from.
-      become: true
-      vars:
-          training_name: "alpha2020may" # Change this to the name of your training. Can contain only alphanumerical characters.
-          priv_drop_to_syslog: true
-      roles:
-        - role: rsysloging-client
 
 License
 -------

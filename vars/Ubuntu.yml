@@ -1,6 +1,4 @@
 ---
-syslog_usr: ubuntu  
-syslog_grp: ubuntu
-priv_drop: root
-interface_name: enp0s8
-command_logging_file: /etc/profile.d/log_commands.sh
+clc_syslog_usr: ubuntu  
+clc_syslog_grp: ubuntu
+clc_interface_name: enp0s8

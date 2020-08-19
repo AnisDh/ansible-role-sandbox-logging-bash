@@ -3,29 +3,29 @@ module(load="omrelp")
 
 
 #File creation section
-$FileOwner {{ syslog_usr }}
-$FileGroup {{ syslog_grp }}
+$FileOwner {{ clc_syslog_usr }}
+$FileGroup {{ clc_syslog_grp }}
 $FileCreateMode 0640
 $DirCreateMode 0755
 $Umask 0022
-{% if priv_drop_to_syslog %}
-$PrivDropToUser {{ syslog_usr }}
-$PrivDropToGroup {{ syslog_usr }}
+{% if clc_priv_drop_to_syslog %}
+$PrivDropToUser {{ clc_syslog_usr }}
+$PrivDropToGroup {{ clc_syslog_grp }}
 {% endif %}
 
 
 #Template for commands entered in bash. Some parts use "custom" JSON formating to prevent integers from being stored as strings
 template(name="csirt-mu-bash" type="list"){
         constant(name="jsonstart" value="{")
-        constant(value="\"training_name\":\"{{training_name}}\"")
+        constant(value="\"training_name\":\"{{ clc_sandbox_name }}\"")
         constant(value=", ")
         constant(value="\"cmd_type\":\"bash-command\"")
         constant(value=", ")
-        constant(name="manip" value="\"man_ip\":\"{{ hostvars['man'].man_ip_address}}\"")
+        constant(name="manip" value="\"man_ip\":\"{{ clc_man_ip }}\"")
         constant(value=", ")
-        constant(name="pool-id" value="\"pool_id\":\"{{kypo_global_openstack_stack_id}}\"")
+        constant(name="pool-id" value="\"pool_id\":\"{{ clc_pool_id }}\"")
         constant(value=", ")
-        constant(name="sandboxid" value="\"sandbox_id\":\"{{kypo_global_sandbox_allocation_unit_id}}\"")
+        constant(name="sandboxid" value="\"sandbox_id\":\"{{ clc_sandbox_id }}\"")
         constant(value=", ")
         constant(value="\"timestamp_ms\":")
         property(name="timegenerated" outname="timestamp_ms" dateFormat="unixtimestamp") #Time, when the command was entered in unix timestamp format (epoch time)
@@ -40,7 +40,7 @@ template(name="csirt-mu-bash" type="list"){
         constant(value="\"")
         constant(value=", ")
         constant(value="\"fromhost_ip\":")
-        constant(name="fromhost-ip"  value="\"{{ ansible_facts[interface_name]["ipv4"]["address"] }}\"")
+        constant(name="fromhost-ip"  value="\"{{ ansible_facts[clc_interface_name]["ipv4"]["address"] }}\"")
         constant(value=", ")
         property(name="programname" format="jsonf")
         constant(name="jsonend" value="}")
@@ -49,15 +49,15 @@ template(name="csirt-mu-bash" type="list"){
 #Template for commands entered in Metasploit. Some parts use "custom" JSON formating to prevent integers from being stored as strings
 template(name="csirt-mu-msf" type="list"){
         constant(name="jsonstart" value="{")
-        constant(value="\"training_name\":\"{{training_name}}\"")
+        constant(value="\"training_name\":\"{{ clc_sandbox_name }}\"")
         constant(value=", ")
         constant(value="\"cmd_type\":\"msf-command\"")
         constant(value=", ")
-        constant(name="manip" value="\"man_ip\":\"{{ hostvars['man'].man_ip_address}}\"")
+        constant(name="manip" value="\"man_ip\":\"{{ clc_man_ip }}\"")
         constant(value=", ")
-        constant(name="pool-id" value="\"pool_id\":\"{{kypo_global_openstack_stack_id}}\"")
+        constant(name="pool-id" value="\"pool_id\":\"{{ clc_pool_id }}\"")
         constant(value=", ")
-        constant(name="sandboxid" value="\"sandbox_id\":\"{{kypo_global_sandbox_allocation_unit_id}}\"")
+        constant(name="sandboxid" value="\"sandbox_id\":\"{{ clc_sandbox_id }}\"")
         constant(value=", ")
         constant(value="\"timestamp_ms\":")
         property(name="timegenerated" outname="timestamp_ms" dateFormat="unixtimestamp") #Time, when the command was entered in unix timestamp format (epoch time)
@@ -72,7 +72,7 @@ template(name="csirt-mu-msf" type="list"){
         constant(value="\"")
         constant(value=", ")
         constant(value="\"fromhost_ip\":")
-        constant(name="fromhost-ip"  value="\"{{ ansible_facts[interface_name]["ipv4"]["address"] }}\"")
+        constant(name="fromhost-ip"  value="\"{{ ansible_facts[clc_interface_name]["ipv4"]["address"] }}\"")
         constant(value=", ")
         property(name="programname" format="jsonf")
         constant(name="jsonend" value="}")
@@ -87,7 +87,7 @@ if $programname == "command" then { action(
        
 #Forwarding to central server
 action(type="omrelp" 
-target="{{ hostvars['man'].man_ip_address}}" #enters MAN IP address, which was added to facts because of a play in playbook
+target="{{ clc_man_ip }}" #enters MAN IP address, which was added to facts because of a play in playbook
 port="514"
 template="csirt-mu-bash"
 
@@ -108,7 +108,7 @@ if $programname == "msf4-history" then { action(
         template="csirt-mu-msf")
       
 action(type="omrelp"
-target="{{ hostvars['man'].man_ip_address}}"  #enters MAN IP address, which was added to facts because of a play in playbook
+target="{{ clc_man_ip }}"  #enters MAN IP address, which was added to facts because of a play in playbook
 port="514" 
 template="csirt-mu-msf" 
 

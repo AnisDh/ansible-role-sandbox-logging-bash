@@ -5,7 +5,7 @@
     name: rsyslog
     state: latest
     
-- name: "Instalatiol rsyslog relp  (state=present is optional)"
+- name: "Installation of rsyslog relp  (state=present is optional)"
   apt:
     name: rsyslog-relp
 
