@@ -16,4 +16,3 @@
     update_cache: yes
 
 - include: bash.yml
-- include: rsyslog.yml
