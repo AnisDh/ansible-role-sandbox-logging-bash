@@ -1,43 +1,33 @@
-Command monitoring client
+KYPO Sandbox Logging Commands
 =========
 
-This role provides local terminal and Metasploit command logging.  It also forwards the logs to MAN using TCP. See the command-monitoring-collector role for more information.
+This role provides local terminal command logging.
 
-Requirements
-------------
+
+## Requirements
 
 * Bash
-* Metasploit
 
-Role parameters
---------------
+* This role requires root access, so you either need to specify `become` directive as a global or while invoking the role.
 
-* `clc_sandbox_name` Name of the training used for sorting logs on the central server. Can contain only alphanumerical characters.
-* `clc_priv_drop_to_syslog` boolean what user to drop syslog to (default keeps root)
-* `clc_man_ip` IP address of MAN
-* `clc_pool_id` Sandbox pool ID dynamically generated in KYPO.
-* `clc_sandbox_id` Sandbox ID dynamically generated in KYPO.
- 
+    ```yml
+    become: yes
+    ```
 
-Example Playbook
-----------------
+* Also requires Ansible variables, therefore do not disable directive `gather_facts`. 
+
+## Role parameters
+
+No parameters
+
+## Example Playbook
+
 ```
 - hosts:
       - routers
       - hosts
   become: true
   roles:
-    - role: kypo-console-logging-client
-      clc_sandbox_name: "{{ kypo_global_sandbox_name }}" # Change this to the name of your training. Can contain only alphanumerical characters.
-      clc_priv_drop_to_syslog: true
-      clc_man_ip: "{{ hostvars['man'].man_ip_address}}"
-      clc_pool_id: "{{ kypo_global_pool_id }}"
-      clc_sandbox_id: "{{kypo_global_sandbox_allocation_unit_id}}"
+    - role: kypo-sandbox-logging-bash
 
 ```
-
-
-License
--------
-
-MIT
