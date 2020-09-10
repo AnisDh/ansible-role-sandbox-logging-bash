@@ -1,11 +1,6 @@
 ---
 # tasks file for rsysloging-client
 
-- name: "Assert all required variables are set"
-  fail: msg="Variable '{{ item }}' is not defined!"
-  when: item not in vars
-  with_items: "{{ clc_required_vars }}"
-
 - name: Include os variables
   include_vars: "{{ansible_os_family}}.yml"
 
@@ -14,6 +9,23 @@
   apt:
     # upgrade: yes
     update_cache: yes
-
+    
 - include: bash.yml
-- include: rsyslog.yml
+
+# RSyslog config
+- name: "getent passwd"
+  getent:
+    database: passwd
+
+- name: "Change to root ownership of syslog. This is to make sure auditd starts properly."
+  file:
+    path: /var/log/syslog
+    owner: root
+    group: root
+  become: yes
+
+- name: "Restart rsyslog service"
+  service:
+    name: rsyslog
+    state: restarted
+    enabled: yes
