@@ -3,12 +3,6 @@
 
 - name: Include os variables
   include_vars: "{{ansible_os_family}}.yml"
-
-- name: Update apt packages
-  become: true
-  apt:
-    # upgrade: yes
-    update_cache: yes
     
 - include: bash.yml
 
