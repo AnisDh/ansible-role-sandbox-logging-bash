@@ -1,35 +1,18 @@
 ---
-- name: "Source all of ~/.bashrc.d/* to .bashrc"
-  blockinfile:
-    dest: "/etc/bash.bashrc"
-    block: |
-      if [ -d /etc/bashrc.d ]; then
-      for f in /etc/bashrc.d/*.sh; do
-          if [ -r $f ]; then
-              . $f
-          fi
-      done
-      unset f
-      fi
-    marker: '# {mark} source bashrc.d'
-    insertafter: EOF
-    create: no
-  become: yes
-
-- name: Ensures /etc/bashrc.d/ exists
+- name: Ensures /etc/profile.d/ exists
   file:
-    path: "/etc/bashrc.d/"
+    path: "/etc/profile.d/"
     state: "directory"
 
 - name: "Setup bash command monitoring"
   copy:
     src: log_commands.sh
-    dest: /etc/bashrc.d/log_commands.sh
+    dest: /etc/profile.d/log_commands.sh
     mode: 0644
 
-- name: "Add history configuration to /etc/bashrc.d/history.sh"
+- name: "Add history configuration to /etc/profile.d/history.sh"
   copy:
-    src: bashrc-history.sh
-    dest: /etc/bashrc.d/history.sh
+    src: profile-history.sh
+    dest: /etc/profile.d/history.sh
     mode: 0755
   become: yes
