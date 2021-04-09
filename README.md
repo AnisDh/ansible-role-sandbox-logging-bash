@@ -1,4 +1,4 @@
-KYPO Sandbox Logging Commands
+Ansible role - KYPO Sandbox Logging Commands
 =========
 
 This role provides local terminal command logging.
@@ -28,6 +28,6 @@ No parameters
       - hosts
   become: true
   roles:
-    - role: kypo-sandbox-logging-bash
+    - role: sandbox-logging-bash
 
 ```
