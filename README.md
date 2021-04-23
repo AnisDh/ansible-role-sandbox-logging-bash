@@ -20,14 +20,12 @@ This role provides local terminal command logging.
 
 No parameters
 
-## Example Playbook
+## Example
+
+The simplest example of logging bash commands configuration.
 
 ```
-- hosts:
-      - routers
-      - hosts
-  become: true
   roles:
     - role: sandbox-logging-bash
-
+      become: yes
 ```
