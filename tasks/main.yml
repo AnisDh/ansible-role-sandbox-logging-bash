@@ -1,11 +1,10 @@
-
 - name: Get list of valid shells
   shell: cat /etc/shells | grep -v '# /etc/shells'
   changed_when: False
   register: slb_login_shells
 
-- include: bash.yml
-- include: zsh.yml
+- import_tasks: bash.yml
+- include_tasks: zsh.yml
   when: '"zsh" in slb_login_shells.stdout_lines | map("basename")'
 
 - name: "Change to root ownership of syslog. This is to make sure auditd starts properly."
