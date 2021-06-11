@@ -37,8 +37,8 @@
       create: yes
       marker: '# {mark} ANSIBLE MANAGED BLOCK'
       block: |
-          if [ -f /etc/profile.d/log_commands.sh ]; then
-            . /etc/profile.d/log_commands.sh
+          if [ -f /etc/bashrc.d/log_commands.sh ]; then
+            . /etc/bashrc.d/log_commands.sh
           fi
 
           precmd() {
