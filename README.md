@@ -3,6 +3,15 @@ Ansible role - KYPO Sandbox Logging Commands
 
 This role provides local terminal command logging.
 
+## Supported OS 
+The role supports the following operating systems.
+ 
+ * Ubuntu 20.04
+ * Debian 10
+ * Kali Linux 2019.4
+
+ Other operating systems haven't been tested yet and the role might not be working on them.
+
 
 ## Requirements
 
