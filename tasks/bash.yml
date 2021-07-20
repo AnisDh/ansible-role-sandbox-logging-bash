@@ -6,7 +6,7 @@
 
 - name: "Source all of ~/.bashrc.d/* to .bashrc"
   blockinfile:
-   dest: "/etc/bash.bashrc"
+   dest: "{{ slb_bashrc_file }}"
    block: |
       if [ -d /etc/bashrc.d ]; then
       for f in /etc/bashrc.d/*.sh; do

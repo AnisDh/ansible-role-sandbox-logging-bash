@@ -1,3 +1,7 @@
+- name: Load a variable file based on the OS type.
+  include_vars:
+    file: '{{ ansible_os_family }}.yml'
+      
 - name: Get list of valid shells
   shell: cat /etc/shells | grep -v '# /etc/shells'
   changed_when: False
@@ -9,7 +13,7 @@
 
 - name: "Change to root ownership of syslog. This is to make sure auditd starts properly."
   file:
-    path: /var/log/syslog
+    path: "{{ slb_log_file }}"
     owner: root
     group: root
   become: yes
