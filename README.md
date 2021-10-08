@@ -9,6 +9,7 @@ The role supports the following operating systems.
  * Ubuntu 20.04
  * Debian 10
  * Kali Linux 2019.4
+ * CentOS 8
 
  Other operating systems haven't been tested yet and the role might not be working on them.
 
