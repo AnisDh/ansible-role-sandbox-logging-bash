@@ -1,4 +1,3 @@
-
 - name: getent passwd
   getent:
     database: passwd
@@ -41,8 +40,7 @@
             . /etc/bashrc.d/log_commands.sh
           fi
 
-          precmd() {
-            log-command &>/dev/null
-            default-precmd 2>/dev/null
+          preexec() {
+            log-zsh-command $1 &>/dev/null
           }
 
