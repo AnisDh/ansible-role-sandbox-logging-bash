@@ -27,6 +27,16 @@ log-command() {
 }
 
 
+log-zsh-command() {
+	declare command=$(echo $1 | sed -r 's/^[[:blank:]]*//g'  | sed -e 's/[[:space:]]*$//' | escape-str)
+    declare wd=$(realpath "$(pwd)" | escape-str)
+	if [ -n "$command" ]; then
+    			logger -p syslog.info --size 8192 -t bash.command "{\"cmd\":\"$command\", \"username\":\"$(echo $USER | escape-str)\", \"uid\":\"$UID\",\"wd\":\"$wd\"}"
+	fi
+}
+
+
+
 #Executes on every command, before the command itself gets executed. Because of that, it logs commands like msf-console correctly, unlike PROMPT_COMMAND.
 # Is only called once, which doesnt log commands like exit multiple times like trap DEBUG does.
 PS0='$(log-command)'
