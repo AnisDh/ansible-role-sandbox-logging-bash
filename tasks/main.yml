@@ -1,7 +1,11 @@
 - name: Load a variable file based on the OS type.
   include_vars:
     file: '{{ ansible_os_family }}.yml'
-      
+
+- name: Test logger command is available
+  command: which logger 
+  changed_when: false
+
 - name: Get list of valid shells
   shell: cat /etc/shells | grep -v '# /etc/shells'
   changed_when: False
@@ -10,17 +14,3 @@
 - import_tasks: bash.yml
 - include_tasks: zsh.yml
   when: '"zsh" in slb_login_shells.stdout_lines | map("basename")'
-
-- name: "Change to root ownership of syslog. This is to make sure auditd starts properly."
-  file:
-    path: "{{ slb_log_file }}"
-    owner: root
-    group: root
-  become: yes
-
-- name: "Restart rsyslog service"
-  service:
-    name: rsyslog
-    state: restarted
-    enabled: yes
-
